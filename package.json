@@ -22,7 +22,7 @@
 		"migrate": "NODE_ENV=development node --import dotenv/config scripts/migrate.js"
 	},
 	"engines": {
-		"node": ">=20"
+		"node": "^20.0.0 || ^22.0.0 || >=24.0.0"
 	},
 	"devDependencies": {
 		"@eslint/compat": "^1.2.5",
