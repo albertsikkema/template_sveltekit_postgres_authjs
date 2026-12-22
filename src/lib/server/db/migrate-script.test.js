@@ -5,6 +5,8 @@ import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { afterEach, describe, expect, it } from 'vitest';
 
+// Tests scripts/migrate.js, but lives under src/ because the vitest
+// server project only collects src/**.
 const run = promisify(execFile);
 let dir;
 
@@ -19,7 +21,10 @@ describe('npm run migrate', () => {
 		const env = { ...process.env, DOTENV_CONFIG_PATH: envFile };
 		delete env.DATABASE_URL;
 
-		const { stdout, stderr } = await run('npm', ['run', 'migrate'], { env, timeout: 20000 });
+		// The script may exit non-zero on the connection error; read output either way.
+		const { stdout, stderr } = await run('npm', ['run', 'migrate'], { env, timeout: 20000 }).catch(
+			(e) => e
+		);
 		const output = stdout + stderr;
 
 		expect(output).not.toContain('No database url found');
