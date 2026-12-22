@@ -19,7 +19,10 @@
 		"db:migrate": "drizzle-kit migrate",
 		"db:studio": "drizzle-kit studio",
 		"generate": "drizzle-kit generate",
-		"migrate": "NODE_ENV=development node scripts/migrate.js"
+		"migrate": "NODE_ENV=development node --import dotenv/config scripts/migrate.js"
+	},
+	"engines": {
+		"node": ">=20"
 	},
 	"devDependencies": {
 		"@eslint/compat": "^1.2.5",
