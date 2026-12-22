@@ -12,7 +12,7 @@ export default defineConfig({
 		: undefined,
 
 	test: {
-		workspace: [
+		projects: [
 			{
 				extends: './vite.config.js',
 				plugins: [svelteTesting()],
